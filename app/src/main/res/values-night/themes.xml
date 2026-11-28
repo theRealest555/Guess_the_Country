@@ -1,0 +1,13 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Theme.GuessTheCountry" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#91D7B4</item>
+        <item name="colorPrimaryVariant">#24583F</item>
+        <item name="colorOnPrimary">#073B29</item>
+        <item name="colorSecondary">#B4D9C4</item>
+        <item name="colorSecondaryVariant">#709C80</item>
+        <item name="colorOnSecondary">#102218</item>
+        <item name="android:statusBarColor">#101713</item>
+        <item name="android:navigationBarColor">#101713</item>
+    </style>
+</resources>
