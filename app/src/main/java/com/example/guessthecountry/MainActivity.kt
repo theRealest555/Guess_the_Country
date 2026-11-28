@@ -98,7 +98,6 @@ private data class AnswerFeedback(
     val pointsEarned: Int,
 )
 
-// The assignment's five questions and answer keys are kept together for easy review.
 private val quizQuestions = listOf(
     QuizQuestion("🇲🇦", listOf("Portugal", "Morocco", "Tunisia"), "Morocco"),
     QuizQuestion("🇯🇵", listOf("Japan", "South Korea", "Bangladesh"), "Japan"),
@@ -153,8 +152,6 @@ private fun GuessTheCountryApp() {
 
     val currentQuestion = quizQuestions[questionIndex.coerceIn(quizQuestions.indices)]
 
-    // A single keyed effect owns the countdown. Advancing or restarting changes its key,
-    // while answering, timing out, or leaving the quiz cancels the running coroutine.
     LaunchedEffect(screen, questionIndex, difficulty, hasAnswered, timerGeneration) {
         if (screen == AppScreen.QUIZ && !hasAnswered) {
             remainingSeconds = difficulty.secondsPerQuestion
@@ -197,7 +194,6 @@ private fun GuessTheCountryApp() {
     }
 
     fun submitAnswer(answer: String) {
-        // This guard prevents both double scoring and answers arriving after a timeout.
         if (screen != AppScreen.QUIZ || hasAnswered) return
 
         hasAnswered = true
@@ -299,7 +295,7 @@ private fun GuessTheCountryApp() {
 
                 feedback?.let { answerFeedback ->
                     AlertDialog(
-                        onDismissRequest = { /* The player continues with the explicit button. */ },
+                        onDismissRequest = {},
                         title = {
                             Text(
                                 answerFeedback.message,
